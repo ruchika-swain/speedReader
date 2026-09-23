@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  :root {
+    --ink: #1c1a2e;
+    --paper: #faf8f4;
+    --accent: #3a2d8f;
+    --accent-2: #ffd166;
+    --line: #e4e0d8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    width: 300px;
+    margin: 0;
+    font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .head {
+    padding: 16px 18px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .head h1 {
+    font-size: 15px;
+    margin: 0 0 2px;
+    letter-spacing: 0.2px;
+  }
+  .head p {
+    margin: 0;
+    font-size: 12px;
+    color: #6b6680;
+  }
+  .body { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 10px; }
+  button, label.filebtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.08s ease;
+  }
+  button:active, label.filebtn:active { transform: scale(0.98); }
+  .primary {
+    background: var(--accent);
+    color: white;
+  }
+  .secondary {
+    background: white;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  #status {
+    font-size: 12px;
+    color: #6b6680;
+    min-height: 16px;
+  }
+  input[type="file"] { display: none; }
+  .swatch {
+    width: 10px; height: 10px; border-radius: 50%; background: var(--accent-2);
+    display: inline-block;
+  }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>Pacer Reader</h1>
+    <p>A self-moving highlighter that paces your reading.</p>
+  </div>
+  <div class="body">
+    <button class="primary" id="openCurrent"><span class="swatch"></span>Open current page in Reader</button>
+    <label class="filebtn secondary" for="filePick">Open a PDF / DOC / TXT file…</label>
+    <input type="file" id="filePick" accept=".pdf,.doc,.docx,.txt" />
+    <div id="status"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
